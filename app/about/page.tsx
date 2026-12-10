@@ -211,7 +211,7 @@ export default function AboutPage() {
               <p className="text-sm text-slate-500">
                 GST Identification Number (GSTIN)
               </p>
-              <p className="mt-2 font-semibold">09OJXPS7251F1Z2</p>
+              <p className="mt-2 font-semibold">09FBWPS2567E1ZU</p>
             </div>
           </div>
         </div>
