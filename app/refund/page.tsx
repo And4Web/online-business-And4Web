@@ -341,31 +341,31 @@ export default function RefundPolicyPage() {
                 </p>
 
                 <p>
-                  <strong>Owner:</strong> XXXX
+                  <strong>Owner:</strong> Anand Shukla
                 </p>
 
                 <p>
-                  <strong>Business Address:</strong> XXXX
+                  <strong>Business Address:</strong> 39B/4, Jodhwal, Cavellary Lines, Teliyarganj, Prayagraj, Uttar Pradesh - 211004, India.
                 </p>
 
                 <p>
-                  <strong>Customer Support Email:</strong> XXXX
+                  <strong>Customer Support Email:</strong> anand4webdev@gmail.com
                 </p>
 
                 <p>
-                  <strong>Phone Number:</strong> XXXX
+                  <strong>Phone Number:</strong> +91-8787276894
                 </p>
 
                 <p>
-                  <strong>Grievance Officer:</strong> XXXX
+                  <strong>Grievance Officer:</strong> Anand Shukla
                 </p>
 
                 <p>
-                  <strong>Grievance Officer Email:</strong> XXXX
+                  <strong>Grievance Officer Email:</strong> anand4webdev@gmail.com
                 </p>
 
                 <p>
-                  <strong>Grievance Officer Designation:</strong> XXXX
+                  <strong>Grievance Officer Designation:</strong> Proprietor
                 </p>
               </div>
             </div>
