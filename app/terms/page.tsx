@@ -73,22 +73,22 @@ export default function TermsPage() {
                 flame IT Solutions
               </p>
               <p>
-                <strong className="text-white">Owner:</strong> XXXX
+                <strong className="text-white">Owner:</strong> Anand Shukla
               </p>
               <p>
-                <strong className="text-white">UDYAM Registration:</strong> XXXX
+                <strong className="text-white">UDYAM Registration:</strong> UDYAM-UP-03-0165691
               </p>
               <p>
-                <strong className="text-white">GSTIN:</strong> XXXX
+                <strong className="text-white">GSTIN:</strong> 09FBWPS2567E1ZU
               </p>
               <p>
-                <strong className="text-white">Business Address:</strong> XXXX
+                <strong className="text-white">Business Address:</strong> 39B/4, Jodhwal, Cavellary Lines, Teliyarganj, Prayagraj, Uttar Pradesh - 211004, India.
               </p>
               <p>
-                <strong className="text-white">Email:</strong> XXXX
+                <strong className="text-white">Email:</strong> anand4webdev@gmail.com
               </p>
               <p>
-                <strong className="text-white">Phone:</strong> XXXX
+                <strong className="text-white">Phone:</strong> +91-8787276894
               </p>
             </div>
 
@@ -508,12 +508,12 @@ export default function TermsPage() {
               <p className="font-semibold text-white">
                 Divine Flame IT Solutions
               </p>
-              <p>Owner: XXXX</p>
-              <p>Business Address: XXXX</p>
-              <p>Phone: XXXX</p>
-              <p>Email: XXXX</p>
-              <p>UDYAM Registration: XXXX</p>
-              <p>GSTIN: XXXX</p>
+              <p>Owner: Anand Shukla</p>
+              <p>Business Address: 39B/4, Jodhwal, Cavellary Lines, Teliyarganj, Prayagraj, Uttar Pradesh - 211004, India.</p>
+              <p>Phone: +91-8787276894</p>
+              <p>Email: anand4webdev@gmail.com</p>
+              <p>UDYAM Registration: UDYAM-UP-03-0165691</p>
+              <p>GSTIN: 09FBWPS2567E1ZU</p>
             </div>
           </div>
         </section>
