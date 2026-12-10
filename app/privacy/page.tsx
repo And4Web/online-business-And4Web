@@ -406,27 +406,27 @@ export default function PrivacyPolicyPage() {
               </p>
 
               <p>
-                <strong>Owner:</strong> XXXX
+                <strong>Owner:</strong> Anand Shukla
               </p>
 
               <p>
-                <strong>Business Address:</strong> XXXX
+                <strong>Business Address:</strong> 39B/4, Jodhwal, Cavellary Lines, Teliyarganj, Prayagraj, Uttar Pradesh - 211004, India.
               </p>
 
               <p>
-                <strong>Business Email:</strong> XXXX
+                <strong>Business Email:</strong> anand4webdev@gmail.com
               </p>
 
               <p>
-                <strong>Phone Number:</strong> XXXX
+                <strong>Phone Number:</strong> +918787276894
               </p>
 
               <p>
-                <strong>UDYAM Registration:</strong> XXXX
+                <strong>UDYAM Registration:</strong> UDYAM-UP-03-0165691
               </p>
 
               <p>
-                <strong>GSTIN:</strong> XXXX
+                <strong>GSTIN:</strong> 09FBWPS2567E1ZU
               </p>
             </div>
 
