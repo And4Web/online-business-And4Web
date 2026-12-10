@@ -197,21 +197,21 @@ export default function AboutPage() {
 
             <div className="border-b border-slate-800 p-6">
               <p className="text-sm text-slate-500">Owner</p>
-              <p className="mt-2 font-semibold">XXXX</p>
+              <p className="mt-2 font-semibold">Anand Shukla</p>
             </div>
 
             <div className="border-b border-slate-800 p-6">
               <p className="text-sm text-slate-500">
                 UDYAM Registration Number
               </p>
-              <p className="mt-2 font-semibold">XXXX</p>
+              <p className="mt-2 font-semibold">UDYAM-UP-03-0165691</p>
             </div>
 
             <div className="p-6">
               <p className="text-sm text-slate-500">
                 GST Identification Number (GSTIN)
               </p>
-              <p className="mt-2 font-semibold">XXXX</p>
+              <p className="mt-2 font-semibold">09OJXPS7251F1Z2</p>
             </div>
           </div>
         </div>
@@ -250,11 +250,11 @@ export default function AboutPage() {
               </h3>
 
               <p className="mt-4 text-sm leading-7 text-slate-400">
-                XXXX
+                39B/4, Jodhwal, Cavellary Lines
                 <br />
-                XXXX
+                Shivkuti, Teliyarganj
                 <br />
-                City, State - PIN Code
+                Prayagraj, Uttar Pradesh - 211004
                 <br />
                 India
               </p>
@@ -271,12 +271,12 @@ export default function AboutPage() {
               <div className="mt-4 space-y-4 text-sm">
                 <div>
                   <p className="text-slate-500">Phone Number</p>
-                  <p className="mt-1 font-medium text-slate-300">XXXX</p>
+                  <p className="mt-1 font-medium text-slate-300">+91-8787276894</p>
                 </div>
 
                 <div>
                   <p className="text-slate-500">Business Email</p>
-                  <p className="mt-1 font-medium text-slate-300">XXXX</p>
+                  <p className="mt-1 font-medium text-slate-300">anand4webdev@gmail.com</p>
                 </div>
               </div>
             </div>
