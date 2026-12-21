@@ -1,12 +1,23 @@
+
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 export default function ContactPage() {
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error"
   >("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [subject, setSubject] = useState("");
+
+  // Preselect custom project inquiry when arriving from the homepage.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("type") === "custom-project") {
+      setSubject("custom-project");
+    }
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -40,18 +51,19 @@ export default function ContactPage() {
 
       if (!response.ok || !result.success) {
         throw new Error(
-          result.message || "Unable to send your message. Please try again.",
+          result.message || "Unable to send your message. Please try again."
         );
       }
 
       form.reset();
+      setSubject("");
       setStatus("success");
     } catch (error) {
       setStatus("error");
       setErrorMessage(
         error instanceof Error
           ? error.message
-          : "Something went wrong. Please try again later.",
+          : "Something went wrong. Please try again later."
       );
     }
   }
@@ -156,7 +168,8 @@ export default function ContactPage() {
               <h2 className="text-2xl font-bold">Send us a message</h2>
 
               <p className="mt-2 text-sm leading-6 text-slate-400">
-                Complete the form below with your inquiry. Your message will be sent securely to Divine Flame IT Solutions.
+                Complete the form below with your inquiry. Your message will be
+                sent securely to Divine Flame IT Solutions.
               </p>
 
               {status === "success" ? (
@@ -239,7 +252,8 @@ export default function ContactPage() {
                       id="subject"
                       name="subject"
                       required
-                      defaultValue=""
+                      value={subject}
+                      onChange={(event) => setSubject(event.target.value)}
                       className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                     >
                       <option value="" disabled>
@@ -254,10 +268,29 @@ export default function ContactPage() {
 
                       <option value="deployment">Deployment assistance</option>
 
+                      <option value="custom-project">
+                        Custom Development Project
+                      </option>
+
                       <option value="business">Business inquiry</option>
 
                       <option value="other">Other question</option>
                     </select>
+
+                    {subject === "custom-project" && (
+                      <div className="mt-4 rounded-xl border border-blue-500/20 bg-blue-500/5 p-4">
+                        <p className="text-sm font-semibold text-blue-300">
+                          Tell me about your project
+                        </p>
+
+                        <p className="mt-2 text-sm leading-6 text-slate-400">
+                          Describe your idea, the features you need, your
+                          preferred technologies (if any), and your expected
+                          timeline. We can discuss the scope and pricing
+                          together before moving forward.
+                        </p>
+                      </div>
+                    )}
                   </div>
 
                   {/* Message */}
@@ -276,7 +309,11 @@ export default function ContactPage() {
                       minLength={10}
                       maxLength={3000}
                       rows={5}
-                      placeholder="Tell us how we can help..."
+                      placeholder={
+                        subject === "custom-project"
+                          ? "Describe your project idea, required features, goals, and expected timeline..."
+                          : "Tell us how we can help..."
+                      }
                       className="w-full resize-y rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                     />
                   </div>

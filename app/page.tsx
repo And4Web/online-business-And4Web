@@ -78,6 +78,71 @@ export default function Home() {
         <FeaturedProjects />
       </Suspense>
 
+      {/* Custom Development Section */}
+      <section
+        id="custom-development"
+        className="mx-auto max-w-6xl px-4 py-16 sm:py-20"
+      >
+        <div className="relative overflow-hidden rounded-3xl border border-blue-500/20 bg-linear-to-br from-slate-900 via-slate-900 to-blue-950/60 px-6 py-14 text-center sm:px-12 sm:py-16">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl"
+          />
+
+          <div className="relative mx-auto max-w-3xl">
+            <p className="text-sm font-semibold uppercase tracking-widest text-blue-400">
+              Custom Development Services
+            </p>
+
+            <h2 className="mt-5 text-3xl font-extrabold leading-tight sm:text-5xl">
+              Have a unique idea?
+              <span className="mt-2 block bg-linear-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                Let&apos;s build it together.
+              </span>
+            </h2>
+
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">
+              Beyond ready-made software, I also take on custom
+              development projects. Whether you need a business
+              website, an e-commerce platform, an admin dashboard,
+              or a complete full-stack application, I can help turn
+              your requirements into a working solution.
+            </p>
+
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              {[
+                "Full-stack web applications",
+                "Custom dashboards",
+                "E-commerce solutions",
+                "API integrations",
+                "Deployment assistance",
+              ].map((service) => (
+                <span
+                  key={service}
+                  className="rounded-full border border-slate-700 bg-slate-950/50 px-4 py-2 text-sm text-slate-300"
+                >
+                  {service}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-10 flex justify-center">
+              <Link
+                href="/contact?type=custom-project"
+                className="rounded-xl bg-blue-500 px-8 py-4 font-bold text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-400"
+              >
+                Discuss your project →
+              </Link>
+            </div>
+
+            <p className="mt-6 text-xs leading-6 text-slate-500">
+              Project scope, pricing and terms are finalized
+              before a formal development contract is prepared.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* About And4Web */}
       <section
         id="about"
