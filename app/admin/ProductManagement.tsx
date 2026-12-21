@@ -441,7 +441,7 @@ export default function ProductManagement({
                 required
                 type="number"
                 min="1"
-                max="49"
+                max="499"
                 step="0.01"
                 value={form.price}
                 onChange={(event) =>

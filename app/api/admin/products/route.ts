@@ -127,10 +127,10 @@ export async function POST(request: Request) {
       typeof price !== "number" ||
       !Number.isFinite(price) ||
       price < 1 ||
-      price > 49
+      price > 499
     ) {
       return NextResponse.json(
-        { ok: false, message: "Price must be between $1 and $49." },
+        { ok: false, message: "Price must be between $1 and $499." },
         { status: 400 },
       );
     }

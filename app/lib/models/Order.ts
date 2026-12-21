@@ -71,7 +71,7 @@ const OrderItemSchema = new Schema<IOrderItem>(
       type: Number,
       required: true,
       min: 1,
-      max: 49,
+      max: 499,
     },
   },
   { _id: false },

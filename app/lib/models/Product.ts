@@ -97,7 +97,7 @@ const productSchema = new Schema<IProduct>(
       type: Number,
       required: true,
       min: 1,
-      max: 49,
+      max: 499,
     },
     color: {
       type: String,

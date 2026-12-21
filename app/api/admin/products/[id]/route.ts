@@ -179,12 +179,12 @@ export async function PUT(request: Request, context: RouteContext) {
       typeof price !== "number" ||
       !Number.isFinite(price) ||
       price < 1 ||
-      price > 49
+      price > 499
     ) {
       return NextResponse.json(
         {
           ok: false,
-          message: "Product price must be between $1 and $49.",
+          message: "Product price must be between $1 and $499.",
         },
         { status: 400 },
       );
