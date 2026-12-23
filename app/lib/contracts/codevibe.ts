@@ -61,16 +61,29 @@ type CreateEnvelopeInput = {
 export async function createCodevibeEnvelope(
   input: CreateEnvelopeInput,
 ) {
-  if (!input.pdfBuffer.subarray(0, 5).equals(Buffer.from("%PDF-"))) {
+  if (
+    !input.pdfBuffer
+      .subarray(0, 5)
+      .equals(Buffer.from("%PDF-"))
+  ) {
     throw new Error("The original contract is not a valid PDF.");
+  }
+
+  if (
+    !Number.isInteger(input.signaturePageIndex) ||
+    input.signaturePageIndex < 0
+  ) {
+    throw new Error("Invalid signature page index.");
   }
 
   const pdfBase64 = input.pdfBuffer.toString("base64");
 
   const payload = {
-    title: `Nexora Contract ${input.contractNumber}`,
+    title: `And4Web Contract ${input.contractNumber}`,
+
     message:
       "Please review and sign this project agreement. The client signs first, followed by the service provider.",
+
     send: true,
     routing: "sequential",
 
@@ -83,7 +96,7 @@ export async function createCodevibeEnvelope(
     documents: [
       {
         key: "contract",
-        name: `Nexora-${input.contractNumber}.pdf`,
+        name: `And4Web-${input.contractNumber}.pdf`,
         content: pdfBase64,
       },
     ],
@@ -114,7 +127,7 @@ export async function createCodevibeEnvelope(
         type: "signature",
         page: input.signaturePageIndex,
         x: 55,
-        y: 650,
+        y: 350,
         width: 200,
         height: 55,
         required: true,
@@ -126,7 +139,7 @@ export async function createCodevibeEnvelope(
         type: "signature",
         page: input.signaturePageIndex,
         x: 330,
-        y: 650,
+        y: 350,
         width: 200,
         height: 55,
         required: true,
@@ -137,7 +150,7 @@ export async function createCodevibeEnvelope(
     metadata: {
       contractId: input.contractId,
       contractNumber: input.contractNumber,
-      source: "nexora",
+      source: "and4web",
     },
   };
 
@@ -145,7 +158,7 @@ export async function createCodevibeEnvelope(
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Idempotency-Key": `nexora-contract-${input.contractId}`,
+      "Idempotency-Key": `And4Web-contract-${input.contractId}`,
     },
     body: JSON.stringify(payload),
   });
@@ -154,9 +167,11 @@ export async function createCodevibeEnvelope(
 }
 
 export async function getCodevibeEnvelope(envelopeId: string) {
-  return codevibeRequest(
+  const response = await codevibeRequest(
     `/v1/envelopes/${encodeURIComponent(envelopeId)}`,
-  ).then((response) => response.json());
+  );
+
+  return response.json();
 }
 
 export async function downloadSealedContract(
@@ -192,10 +207,19 @@ export async function downloadCodevibeAuditTrail(
   return buffer;
 }
 
-export async function voidCodevibeEnvelope(envelopeId: string) {
+export async function voidCodevibeEnvelope(
+  envelopeId: string,
+  reason = "Contract cancelled by mutual agreement.",
+) {
   const response = await codevibeRequest(
     `/v1/envelopes/${encodeURIComponent(envelopeId)}/void`,
-    { method: "POST" },
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ reason }),
+    },
   );
 
   return response.json();

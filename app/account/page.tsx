@@ -7,6 +7,7 @@ import Link from "next/link";
 import { auth } from "../lib/auth";
 import SignOutButton from "./SignOutButton";
 import OrderHistory from "./OrderHistory";
+import Contracts from "./Contracts";
 
 export const metadata: Metadata = {
   title: "My Account",
@@ -97,6 +98,8 @@ async function ProtectedAccountPage() {
         </div>
 
         <OrderHistory />
+
+        <Contracts />
 
         <div className="mt-8 flex flex-col gap-4 border-t border-slate-800 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-slate-500">

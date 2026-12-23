@@ -365,7 +365,7 @@ export default function RefundPolicyPage() {
                 </p>
 
                 <p>
-                  <strong>Grievance Officer Designation:</strong> Proprietor
+                  <strong>Grievance Officer Designation:</strong> Senior Full Stack Engineer/Manager
                 </p>
               </div>
             </div>

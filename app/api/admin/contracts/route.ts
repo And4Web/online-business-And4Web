@@ -5,7 +5,7 @@ import Contract from "../../../lib/models/Contract";
 import { requireAdmin } from "../../../lib/require-admin";
 import { createContract } from "../../../lib/contracts/createContract";
 
-export const runtime = "nodejs";
+// export const runtime = "nodejs";
 
 export async function GET(request: Request) {
   await connection();

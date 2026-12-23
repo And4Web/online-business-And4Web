@@ -5,6 +5,7 @@ import ProductManagement from "./ProductManagement";
 import AdminOrders from "./AdminOrders";
 
 import AdminInvoices from "./AdminInvoices";
+import AdminContracts from "./AdminContracts";
 
 async function loadProducts() {
   try {
@@ -128,6 +129,7 @@ export default async function AdminDashboardData() {
       <ProductManagement initialProducts={products} />
       <AdminOrders />
       <AdminInvoices />
+      <AdminContracts />
     </>
   );
 }
