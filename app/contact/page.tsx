@@ -131,7 +131,10 @@ export default function ContactPage() {
               </p>
 
               <p className="mt-auto pt-5 text-sm font-medium text-blue-400">
-                XXXX
+                +91-8787276894
+              </p>
+              <p className="mt-2 text-xs text-slate-500">
+                (24x7 Whatsapp/Telegram)
               </p>
             </div>
 
@@ -148,13 +151,13 @@ export default function ContactPage() {
               </p>
 
               <address className="mt-auto pt-5 not-italic text-sm leading-7 text-slate-300">
-                Divine Flame IT Solutions
+                <b className="underline">Divine Flame IT Solutions</b>
                 <br />
-                XXXX
+                39B/4, Jodhwal,
                 <br />
-                XXXX
+                Cavellary Lines, Teliyarganj,
                 <br />
-                City, State - PIN Code
+                Prayagraj, Uttar Pradesh - 211004
                 <br />
                 India
               </address>
