@@ -41,15 +41,15 @@ const styles = StyleSheet.create({
     paddingBottom: 55,
     paddingHorizontal: 50,
     fontFamily: "Helvetica",
-    fontSize: 10,
+    fontSize: 9.5,
     color: "#1e293b",
-    lineHeight: 1.55,
+    lineHeight: 1.5,
   },
   header: {
     borderBottomWidth: 2,
     borderBottomColor: "#2563eb",
     paddingBottom: 12,
-    marginBottom: 25,
+    marginBottom: 22,
   },
   brand: {
     fontSize: 22,
@@ -62,26 +62,31 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
   title: {
-    fontSize: 20,
+    fontSize: 19,
     fontFamily: "Helvetica-Bold",
     marginBottom: 8,
     color: "#0f172a",
   },
   intro: {
     color: "#475569",
-    marginBottom: 18,
+    marginBottom: 16,
   },
   section: {
-    marginTop: 15,
+    marginTop: 13,
+  },
+  sectionHeading: {
+    marginBottom: 6,
   },
   sectionTitle: {
-    fontSize: 11,
+    fontSize: 10.5,
     fontFamily: "Helvetica-Bold",
     color: "#1d4ed8",
-    marginBottom: 6,
     borderBottomWidth: 0.7,
     borderBottomColor: "#cbd5e1",
     paddingBottom: 4,
+  },
+  sectionContent: {
+    // Content is allowed to continue onto the next page.
   },
   paragraph: {
     marginBottom: 5,
@@ -90,6 +95,7 @@ const styles = StyleSheet.create({
   bullet: {
     marginLeft: 12,
     marginBottom: 4,
+    textAlign: "justify",
   },
   label: {
     fontFamily: "Helvetica-Bold",
@@ -99,7 +105,8 @@ const styles = StyleSheet.create({
     backgroundColor: "#f1f5f9",
     borderRadius: 5,
     padding: 12,
-    marginTop: 10,
+    marginTop: 8,
+    marginBottom: 5,
   },
   infoLine: {
     marginBottom: 5,
@@ -172,21 +179,26 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <View style={styles.section} wrap={false}>
-      <Text style={styles.sectionTitle}>{title}</Text>
-      {children}
+    <View style={styles.section}>
+      <View style={styles.sectionHeading} wrap={false}>
+        <Text style={styles.sectionTitle}>{title}</Text>
+      </View>
+
+      <View style={styles.sectionContent}>{children}</View>
     </View>
   );
 }
 
 function BulletList({ items }: { items: string[] }) {
-  if (!items.length) {
+  const validItems = items.filter((item) => item.trim().length > 0);
+
+  if (!validItems.length) {
     return <Text style={styles.paragraph}>Not specified.</Text>;
   }
 
   return (
     <View>
-      {items.map((item, index) => (
+      {validItems.map((item, index) => (
         <Text key={`${index}-${item}`} style={styles.bullet}>
           • {item}
         </Text>
@@ -225,6 +237,287 @@ export default function ContractDocument({
     currency: data.terms.currency,
   }).format(data.terms.amount);
 
+  const sections = [
+    {
+      title: "PROJECT AND SCOPE",
+      content: (
+        <>
+          <Text style={styles.paragraph}>
+            <Text style={styles.label}>Project: </Text>
+            {data.project.title}
+          </Text>
+          <Text style={styles.paragraph}>
+            {data.project.description}
+          </Text>
+          <Text style={styles.paragraph}>
+            The service provider will carry out the work described in this
+            agreement and provide the deliverables listed below. Any work
+            not reasonably included in the agreed description or deliverables
+            will be treated as additional work and handled under the change
+            request terms of this agreement.
+          </Text>
+        </>
+      ),
+    },
+    {
+      title: "DELIVERABLES",
+      content: (
+        <>
+          <Text style={styles.paragraph}>
+            The service provider will provide the following project
+            deliverables:
+          </Text>
+          <BulletList items={data.project.deliverables} />
+        </>
+      ),
+    },
+    {
+      title: "EXCLUSIONS",
+      content: (
+        <>
+          <Text style={styles.paragraph}>
+            The following items are outside the agreed project scope unless
+            both parties approve them separately in writing:
+          </Text>
+          <BulletList items={data.project.exclusions} />
+        </>
+      ),
+    },
+    {
+      title: "PROJECT PRICE AND PAYMENT",
+      content: (
+        <>
+          <Text style={styles.paragraph}>
+            <Text style={styles.label}>Agreed project amount: </Text>
+            {money}
+          </Text>
+          <Text style={styles.paragraph}>
+            {data.terms.paymentTerms}
+          </Text>
+          <Text style={styles.paragraph}>
+            The customer agrees to make payments according to the agreed
+            payment schedule and provide any required payment confirmation.
+            Work, delivery, access to project files, or handover may be
+            paused where a payment due under the agreed schedule remains
+            outstanding.
+          </Text>
+          <Text style={styles.paragraph}>
+            Any additional work, expenses, or services that may increase the
+            agreed project amount must be approved by the customer before
+            the service provider proceeds with them.
+          </Text>
+        </>
+      ),
+    },
+    {
+      title: "PROJECT TIMELINE AND CUSTOMER RESPONSIBILITIES",
+      content: (
+        <>
+          <Text style={styles.paragraph}>{data.terms.timeline}</Text>
+          <Text style={styles.paragraph}>
+            The customer agrees to provide the information, content,
+            materials, approvals, access credentials, and feedback reasonably
+            required to complete the project.
+          </Text>
+          <Text style={styles.paragraph}>
+            If the customer delays providing required information, approvals,
+            feedback, or payments, the project timeline may be extended by
+            a reasonable period. The service provider will communicate
+            significant delays where reasonably possible.
+          </Text>
+          <Text style={styles.paragraph}>
+            The customer is responsible for ensuring that materials and
+            information supplied for the project are accurate and that the
+            customer has the necessary rights or permissions to use them.
+          </Text>
+        </>
+      ),
+    },
+    {
+      title: "REVISIONS AND ADDITIONAL WORK",
+      content: (
+        <Text style={styles.paragraph}>
+          {data.terms.revisions ||
+            "Reasonable revisions must remain within the original agreed project scope. Changes that introduce new features, substantially alter approved requirements, or require additional development time may be treated as additional work. The service provider will explain any additional cost or timeline impact and obtain the customer's approval before proceeding."}
+        </Text>
+      ),
+    },
+    {
+      title: "INTELLECTUAL PROPERTY AND SOURCE CODE",
+      content: (
+        <>
+          <Text style={styles.paragraph}>
+            {data.terms.intellectualProperty ||
+              "Once the customer has paid all amounts due under this agreement, the customer will receive the ownership or usage rights expressly agreed for the final project deliverables. The service provider retains ownership of pre-existing tools, libraries, reusable components, development methods, general-purpose code, and know-how used to create the project. Any third-party software, libraries, fonts, images, or other materials remain subject to their respective licences and terms."}
+          </Text>
+          <Text style={styles.paragraph}>
+            Unless expressly included in the deliverables, this agreement
+            does not transfer ownership of third-party software, open-source
+            packages, or services that are governed by separate licence
+            terms.
+          </Text>
+        </>
+      ),
+    },
+    {
+      title: "SUPPORT AND MAINTENANCE",
+      content: (
+        <Text style={styles.paragraph}>
+          {data.terms.support ||
+            "The agreed project price covers only the work and support expressly described in this agreement. Ongoing maintenance, hosting, monitoring, updates, troubleshooting, and future feature development are not included unless separately agreed in writing."}
+        </Text>
+      ),
+    },
+    {
+      title: "CONFIDENTIALITY",
+      content: (
+        <Text style={styles.paragraph}>
+          Each party agrees to take reasonable care of confidential business,
+          technical, financial, and personal information received from the
+          other party in connection with the project. Such information
+          should only be used for purposes related to this agreement and
+          should not be disclosed to others except where required to perform
+          the agreed work, authorised by the other party, or required by law.
+          This obligation does not apply to information that is already
+          publicly available through no fault of the receiving party or
+          lawfully obtained from another source.
+        </Text>
+      ),
+    },
+    {
+      title: "HOSTING, THIRD-PARTY SERVICES AND CUSTOMER MATERIALS",
+      content: (
+        <>
+          <Text style={styles.paragraph}>
+            The project may rely on third-party platforms, hosting providers,
+            APIs, payment services, software libraries, domains, or other
+            external services. These services may have their own fees,
+            availability limits, licence conditions, and terms of use.
+          </Text>
+          <Text style={styles.paragraph}>
+            Unless expressly included in the project scope, third-party
+            subscriptions, hosting charges, domain registration, API usage
+            fees, and other external service charges are the customer&apos;s
+            responsibility.
+          </Text>
+          <Text style={styles.paragraph}>
+            The service provider is not responsible for interruptions,
+            policy changes, pricing changes, or failures caused by third-party
+            services outside the service provider&apos;s reasonable control.
+          </Text>
+        </>
+      ),
+    },
+    {
+      title: "TESTING, REVIEW AND ACCEPTANCE",
+      content: (
+        <Text style={styles.paragraph}>
+          The customer will have a reasonable opportunity to review the
+          delivered work against the agreed project description and
+          deliverables. The customer should report any material issues or
+          missing agreed features with sufficient detail so they can be
+          reviewed. The service provider will address verified issues that
+          fall within the agreed scope. Requests for new features or changes
+          to approved requirements will be handled as additional work.
+        </Text>
+      ),
+    },
+    {
+      title: "TERMINATION",
+      content: (
+        <>
+          <Text style={styles.paragraph}>
+            {data.terms.termination}
+          </Text>
+          <Text style={styles.paragraph}>
+            On termination, the customer remains responsible for amounts
+            properly due for work completed, approved expenses, and any
+            other payment obligations arising under this agreement up to
+            the effective termination date. Any agreed handover of completed
+            work will be subject to the applicable payment and intellectual
+            property terms.
+          </Text>
+        </>
+      ),
+    },
+    {
+      title: "REFUNDS",
+      content: (
+        <Text style={styles.paragraph}>
+          {data.terms.refundPolicy}
+        </Text>
+      ),
+    },
+    {
+      title: "LIMITATION OF LIABILITY",
+      content: (
+        <Text style={styles.paragraph}>
+          Each party will be responsible for losses directly caused by its
+          own breach of this agreement, negligence, or misconduct, to the
+          extent provided by applicable law. The service provider will not
+          be responsible for indirect or consequential losses, loss of
+          anticipated profits, or issues caused by unauthorised changes,
+          misuse, customer-supplied materials, or third-party services
+          outside the service provider&apos;s reasonable control. Nothing in
+          this agreement excludes or limits liability that cannot legally
+          be excluded or limited under applicable law.
+        </Text>
+      ),
+    },
+    {
+      title: "GOVERNING LAW AND DISPUTE RESOLUTION",
+      content: (
+        <Text style={styles.paragraph}>
+          This agreement will be governed by the laws of India. If a
+          disagreement arises, both parties will first make a reasonable
+          effort to resolve it through good-faith communication. If the
+          matter cannot be resolved amicably, the courts at Prayagraj,
+          Uttar Pradesh, India will have jurisdiction, subject to applicable
+          law.
+        </Text>
+      ),
+    },
+    ...(data.terms.additionalTerms?.trim()
+      ? [
+          {
+            title: "ADDITIONAL AGREED TERMS",
+            content: (
+              <Text style={styles.paragraph}>
+                {data.terms.additionalTerms}
+              </Text>
+            ),
+          },
+        ]
+      : []),
+    {
+      title: "ELECTRONIC ACCEPTANCE AND AGREEMENT",
+      content: (
+        <>
+          <Text style={styles.paragraph}>
+            The parties agree that this agreement may be signed and executed
+            electronically. Each party confirms that they have had the
+            opportunity to review the agreement and that their electronic
+            signature is intended to indicate their acceptance of its terms.
+          </Text>
+          <Text style={styles.paragraph}>
+            This agreement becomes effective when both parties have
+            completed the signing process. The electronically signed
+            agreement and its associated signing records may be retained
+            as evidence of the parties&apos; acceptance, subject to applicable
+            law.
+          </Text>
+          <Text style={styles.paragraph}>
+            This agreement relates to the custom software development
+            services and project described in it. Purchases of ready-made
+            software products from Nexora are governed by the applicable
+            product terms or licence conditions presented for those
+            purchases, unless a separate written agreement states otherwise.
+          </Text>
+        </>
+      ),
+    },
+  ];
+
   return (
     <Document
       title={`Project Services Agreement - ${data.contractNumber}`}
@@ -241,10 +534,13 @@ export default function ContractDocument({
         </View>
 
         <Text style={styles.title}>PROJECT SERVICES AGREEMENT</Text>
+
         <Text style={styles.intro}>
-          This agreement records the terms mutually agreed between the
-          customer and the independent service provider for the project
-          described below.
+          This Project Services Agreement (&quot;Agreement&quot;) records the terms
+          agreed between the customer and the independent service provider
+          for the software development project described in this document.
+          By signing this Agreement, both parties agree to follow the terms
+          set out below.
         </Text>
 
         <View style={styles.infoBox}>
@@ -252,27 +548,33 @@ export default function ContractDocument({
             <Text style={styles.label}>Contract number: </Text>
             {data.contractNumber}
           </Text>
+
           <Text style={styles.infoLine}>
             <Text style={styles.label}>Agreement date: </Text>
             {date}
           </Text>
+
           <Text style={styles.infoLine}>
             <Text style={styles.label}>Service provider: </Text>
             Anand Shukla, operating as Nexora / and4web.co.in
           </Text>
+
           <Text style={styles.infoLine}>
             <Text style={styles.label}>Business address: </Text>
             Building 39B/4, Ganga Road, near Sita Nursery Shivkuti,
             Shiv Kuti, Prayagraj, Uttar Pradesh 211004, India.
           </Text>
+
           <Text style={styles.infoLine}>
             <Text style={styles.label}>Customer: </Text>
             {data.customer.name}
           </Text>
+
           <Text style={styles.infoLine}>
             <Text style={styles.label}>Customer email: </Text>
             {data.customer.email}
           </Text>
+
           {!!data.customer.address && (
             <Text style={styles.infoLine}>
               <Text style={styles.label}>Customer address: </Text>
@@ -281,88 +583,14 @@ export default function ContractDocument({
           )}
         </View>
 
-        <Section title="1. PROJECT AND SCOPE">
-          <Text style={styles.paragraph}>
-            <Text style={styles.label}>Project: </Text>
-            {data.project.title}
-          </Text>
-          <Text style={styles.paragraph}>
-            {data.project.description}
-          </Text>
-        </Section>
-
-        <Section title="2. DELIVERABLES">
-          <BulletList items={data.project.deliverables} />
-        </Section>
-
-        <Section title="3. EXCLUSIONS">
-          <BulletList items={data.project.exclusions} />
-        </Section>
-
-        <Section title="4. PROJECT PRICE AND PAYMENT">
-          <Text style={styles.paragraph}>
-            <Text style={styles.label}>Agreed project amount: </Text>
-            {money}
-          </Text>
-          <Text style={styles.paragraph}>
-            {data.terms.paymentTerms}
-          </Text>
-        </Section>
-
-        <Section title="5. PROJECT TIMELINE">
-          <Text style={styles.paragraph}>{data.terms.timeline}</Text>
-        </Section>
-
-        <Section title="6. REVISIONS AND ADDITIONAL WORK">
-          <Text style={styles.paragraph}>
-            {data.terms.revisions ||
-              "Any revision limits or additional work requirements must be agreed in writing by both parties before the additional work begins."}
-          </Text>
-        </Section>
-
-        <Section title="7. INTELLECTUAL PROPERTY AND SOURCE CODE">
-          <Text style={styles.paragraph}>
-            {data.terms.intellectualProperty}
-          </Text>
-        </Section>
-
-        <Section title="8. SUPPORT AND MAINTENANCE">
-          <Text style={styles.paragraph}>
-            {data.terms.support ||
-              "Any ongoing maintenance, hosting, or support beyond the agreed project scope must be separately agreed in writing."}
-          </Text>
-        </Section>
-
-        <Section title="9. TERMINATION">
-          <Text style={styles.paragraph}>{data.terms.termination}</Text>
-        </Section>
-
-        <Section title="10. REFUNDS">
-          <Text style={styles.paragraph}>
-            {data.terms.refundPolicy}
-          </Text>
-        </Section>
-
-        {!!data.terms.additionalTerms && (
-          <Section title="11. ADDITIONAL AGREED TERMS">
-            <Text style={styles.paragraph}>
-              {data.terms.additionalTerms}
-            </Text>
+        {sections.map((section, index) => (
+          <Section
+            key={`${index}-${section.title}`}
+            title={`${index + 1}. ${section.title}`}
+          >
+            {section.content}
           </Section>
-        )}
-
-        <Section title="12. ELECTRONIC ACCEPTANCE AND AGREEMENT">
-          <Text style={styles.paragraph}>
-            The parties agree that this agreement may be executed
-            electronically. Each party confirms that they have had the
-            opportunity to review the terms and that their electronic
-            signature is intended to indicate acceptance of this agreement.
-          </Text>
-          <Text style={styles.paragraph}>
-            This agreement becomes effective when both parties have
-            completed the signing process.
-          </Text>
-        </Section>
+        ))}
 
         <Footer contractNumber={data.contractNumber} />
       </Page>
@@ -376,32 +604,46 @@ export default function ContractDocument({
         </View>
 
         <Text style={styles.signatureHeading}>SIGNATURES</Text>
+
         <Text style={styles.signatureIntro}>
           By signing below, both parties confirm that they have read,
-          understood, and agreed to the terms of this project services
-          agreement.
+          understood, and agreed to the terms of this Project Services
+          Agreement. Each party confirms that they are authorised to
+          enter into this agreement.
         </Text>
 
         <View style={[styles.signatureBlock, styles.clientBlock]}>
           <Text style={styles.signatureLabel}>CUSTOMER</Text>
           <View style={styles.signatureLine} />
+
           <Text style={styles.signatureName}>
             Name: {data.customer.name}
           </Text>
+
           <Text style={styles.signatureName}>
             Email: {data.customer.email}
           </Text>
-          <Text style={styles.signatureName}>Date: __________________</Text>
+
+          <Text style={styles.signatureName}>
+            Date: __________________
+          </Text>
         </View>
 
         <View style={[styles.signatureBlock, styles.providerBlock]}>
           <Text style={styles.signatureLabel}>SERVICE PROVIDER</Text>
           <View style={styles.signatureLine} />
-          <Text style={styles.signatureName}>Name: Anand Shukla</Text>
+
+          <Text style={styles.signatureName}>
+            Name: Anand Shukla
+          </Text>
+
           <Text style={styles.signatureName}>
             Business: Nexora / and4web.co.in
           </Text>
-          <Text style={styles.signatureName}>Date: __________________</Text>
+
+          <Text style={styles.signatureName}>
+            Date: __________________
+          </Text>
         </View>
 
         <View style={styles.footer}>
