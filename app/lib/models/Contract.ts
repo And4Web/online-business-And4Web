@@ -90,6 +90,10 @@ const contractSchema = new Schema(
       clientSignedAt: { type: Date, default: null },
       completedAt: { type: Date, default: null },
       lastCheckedAt: { type: Date, default: null },
+      webhookDeliveryIds: {
+        type: [String],
+        default: [],
+      },
 
       // Zero-based page index containing the signature fields.
       signaturePageIndex: { type: Number, default: null },

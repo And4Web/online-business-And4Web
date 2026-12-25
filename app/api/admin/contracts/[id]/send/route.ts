@@ -153,8 +153,10 @@ export async function POST(request: Request, context: RouteContext) {
       throw new Error("The stored contract is not a valid PDF.");
     }
 
-    if (pdfBuffer.length > 15 * 1024 * 1024) {
-      throw new Error("The contract PDF exceeds the allowed size.");
+    if (pdfBuffer.length > 10 * 1024 * 1024) {
+      throw new Error(
+        "The contract PDF exceeds Codevibe Free's 10 MB file limit.",
+      );
     }
 
     // Create and send the Codevibe signing envelope.
@@ -190,20 +192,23 @@ export async function POST(request: Request, context: RouteContext) {
 
     const documentId = getId(documents[0]);
 
-    const clientRecipient =
-      recipients.find((recipient) => getOrder(recipient) === 1) ??
-      recipients[0];
+    const clientRecipient = recipients.find(
+      (recipient) => getOrder(recipient) === 1,
+    );
 
-    const adminRecipient =
-      recipients.find((recipient) => getOrder(recipient) === 2) ??
-      recipients[1];
+    const adminRecipient = recipients.find(
+      (recipient) => getOrder(recipient) === 2,
+    );
 
     const clientRecipientId = getId(clientRecipient);
     const adminRecipientId = getId(adminRecipient);
 
-    if (!documentId) {
-      throw new Error("Codevibe did not return a document ID.");
+    if (!documentId || !clientRecipientId || !adminRecipientId) {
+      throw new Error(
+        "Codevibe returned an incomplete envelope. The document ID and both recipient IDs are required.",
+      );
     }
+
 
     // Save the provider references in our own contract record.
     contract.signing.envelopeId = envelopeData.id;
