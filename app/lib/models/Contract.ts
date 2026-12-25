@@ -45,10 +45,10 @@ const contractSchema = new Schema(
       paymentTerms: { type: String, required: true },
       timeline: { type: String, required: true },
       revisions: { type: String, default: "" },
-      intellectualProperty: { type: String, required: true },
+      intellectualProperty: { type: String, default: "" },
       support: { type: String, default: "" },
-      termination: { type: String, required: true },
-      refundPolicy: { type: String, required: true },
+      termination: { type: String, default: "" },
+      refundPolicy: { type: String, default: "" },
       additionalTerms: { type: String, default: "" },
     },
 
@@ -112,7 +112,6 @@ contractSchema.index({ status: 1, deletedAt: 1, createdAt: -1 });
 contractSchema.index({ "signing.envelopeId": 1 }, { sparse: true });
 
 const Contract =
-  mongoose.models.Contract ||
-  mongoose.model("Contract", contractSchema);
+  mongoose.models.Contract || mongoose.model("Contract", contractSchema);
 
 export default Contract;

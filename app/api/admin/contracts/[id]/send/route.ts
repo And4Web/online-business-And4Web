@@ -1,4 +1,3 @@
-
 import { connection, NextResponse } from "next/server";
 import mongoose from "mongoose";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
@@ -10,9 +9,7 @@ import {
   getStorageClient,
   getStorageConfig,
 } from "../../../../../lib/storage/client";
-import {
-  createCodevibeEnvelope,
-} from "../../../../../lib/contracts/codevibe";
+import { createCodevibeEnvelope } from "../../../../../lib/contracts/codevibe";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
@@ -32,10 +29,13 @@ function getId(value: unknown): string | null {
   return typeof object?.id === "string" ? object.id : null;
 }
 
-export async function POST(
-  request: Request,
-  context: RouteContext,
-) {
+function getOrder(value: unknown): number | null {
+  const object = getObject(value);
+
+  return typeof object?.order === "number" ? object.order : null;
+}
+
+export async function POST(request: Request, context: RouteContext) {
   await connection();
 
   try {
@@ -72,8 +72,7 @@ export async function POST(
       return NextResponse.json(
         {
           ok: false,
-          message:
-            "Only newly generated contracts can be sent for signature.",
+          message: "Only newly generated contracts can be sent for signature.",
         },
         { status: 409 },
       );
@@ -122,8 +121,7 @@ export async function POST(
       return NextResponse.json(
         {
           ok: false,
-          message:
-            "The contract signature page has not been configured.",
+          message: "The contract signature page has not been configured.",
         },
         { status: 400 },
       );
@@ -179,9 +177,7 @@ export async function POST(
     const envelopeData = getObject(envelope);
 
     if (!envelopeData || typeof envelopeData.id !== "string") {
-      throw new Error(
-        "Codevibe did not return a valid envelope ID.",
-      );
+      throw new Error("Codevibe did not return a valid envelope ID.");
     }
 
     const documents = Array.isArray(envelopeData.documents)
@@ -193,13 +189,20 @@ export async function POST(
       : [];
 
     const documentId = getId(documents[0]);
-    const clientRecipientId = getId(recipients[0]);
-    const adminRecipientId = getId(recipients[1]);
+
+    const clientRecipient =
+      recipients.find((recipient) => getOrder(recipient) === 1) ??
+      recipients[0];
+
+    const adminRecipient =
+      recipients.find((recipient) => getOrder(recipient) === 2) ??
+      recipients[1];
+
+    const clientRecipientId = getId(clientRecipient);
+    const adminRecipientId = getId(adminRecipient);
 
     if (!documentId) {
-      throw new Error(
-        "Codevibe did not return a document ID.",
-      );
+      throw new Error("Codevibe did not return a document ID.");
     }
 
     // Save the provider references in our own contract record.
@@ -208,9 +211,7 @@ export async function POST(
     contract.signing.clientRecipientId = clientRecipientId;
     contract.signing.adminRecipientId = adminRecipientId;
     contract.signing.providerStatus =
-      typeof envelopeData.status === "string"
-        ? envelopeData.status
-        : "sent";
+      typeof envelopeData.status === "string" ? envelopeData.status : "sent";
     contract.signing.sentAt = new Date();
     contract.status = "sent_for_signing";
 
@@ -219,8 +220,7 @@ export async function POST(
     return NextResponse.json(
       {
         ok: true,
-        message:
-          "Contract sent to the customer for signature.",
+        message: "Contract sent to the customer for signature.",
         contract: {
           id: contract._id.toString(),
           contractNumber: contract.contractNumber,

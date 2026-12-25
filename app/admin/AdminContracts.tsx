@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -296,9 +295,7 @@ export default function AdminContracts() {
 
       window.open(data.downloadUrl, "_blank", "noopener,noreferrer");
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Unable to download PDF.",
-      );
+      setError(err instanceof Error ? err.message : "Unable to download PDF.");
     } finally {
       setActionId(null);
     }
@@ -318,12 +315,9 @@ export default function AdminContracts() {
       setError("");
       setSuccess("");
 
-      const response = await fetch(
-        `/api/admin/contracts/${contractId}/send`,
-        {
-          method: "POST",
-        },
-      );
+      const response = await fetch(`/api/admin/contracts/${contractId}/send`, {
+        method: "POST",
+      });
 
       const data = await response.json();
 
@@ -334,9 +328,7 @@ export default function AdminContracts() {
       setSuccess("Contract sent for digital signing successfully.");
       await loadContracts();
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Unable to send contract.",
-      );
+      setError(err instanceof Error ? err.message : "Unable to send contract.");
     } finally {
       setActionId(null);
     }
@@ -399,16 +391,13 @@ export default function AdminContracts() {
       setError("");
       setSuccess("");
 
-      const response = await fetch(
-        `/api/admin/contracts/${contractId}`,
-        {
-          method: "DELETE",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ reason: reason.trim() }),
+      const response = await fetch(`/api/admin/contracts/${contractId}`, {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
         },
-      );
+        body: JSON.stringify({ reason: reason.trim() }),
+      });
 
       const data = await response.json();
 
@@ -508,7 +497,10 @@ export default function AdminContracts() {
           [
             ["Total", contracts.length],
             ["Generated", counts.generated || 0],
-            ["Awaiting signatures", (counts.sent_for_signing || 0) + (counts.client_signed || 0)],
+            [
+              "Awaiting signatures",
+              (counts.sent_for_signing || 0) + (counts.client_signed || 0),
+            ],
             ["Fully signed", counts.fully_signed || 0],
           ] as [string, number][]
         ).map(([label, value]) => (
@@ -541,7 +533,9 @@ export default function AdminContracts() {
 
             <div className="grid gap-4 md:grid-cols-2">
               <label>
-                <span className={labelClass}>Customer Better Auth User ID *</span>
+                <span className={labelClass}>
+                  Customer Better Auth User ID *
+                </span>
                 <input
                   required
                   value={form.userId}
@@ -629,14 +623,14 @@ export default function AdminContracts() {
                       updateField("deliverables", e.target.value)
                     }
                     className={inputClass}
-                    placeholder={"Website frontend\nAdmin dashboard\nSource code"}
+                    placeholder={
+                      "Website frontend\nAdmin dashboard\nSource code"
+                    }
                   />
                 </label>
 
                 <label>
-                  <span className={labelClass}>
-                    Exclusions (one per line)
-                  </span>
+                  <span className={labelClass}>Exclusions (one per line)</span>
                   <textarea
                     rows={4}
                     value={form.exclusions}
@@ -677,12 +671,16 @@ export default function AdminContracts() {
                   onChange={(e) => updateField("currency", e.target.value)}
                   className={inputClass}
                 >
-                  <option value="USD">USD</option>
-                  <option value="INR">INR</option>
-                  <option value="EUR">EUR</option>
-                  <option value="GBP">GBP</option>
-                  <option value="CAD">CAD</option>
-                  <option value="AUD">AUD</option>
+                  <option value="USDT-S">₮ USDT(SOLANA)</option>
+                  <option value="USDT-B">₮ USDT(BEP-20)</option>
+                  <option value="USDT-p">₮ USDT(POLYGON)</option>
+                  {/* <option value="USDT-BE">₮ USDT(BASE)</option> */}
+                  <option value="USDC-S">💲 USDC(SOLANA)</option>
+                  <option value="USDC-B">💲 USDC(BEP-20)</option>
+                  <option value="USDC-P">💲 USDC(POLYGON)</option>
+                  {/* <option value="USDC-E">💲 USDC(ERC-20)</option> */}
+                  {/* <option value="ETH">💎 Ethereum(ETH)</option>
+                  <option value="SOL">Ξ Solana(SOL)</option> */}
                 </select>
               </label>
 
@@ -735,16 +733,12 @@ export default function AdminContracts() {
           </div>
 
           <div>
-            <h4 className="mb-3 font-semibold text-blue-400">
-              Legal Terms
-            </h4>
+            <h4 className="mb-3 font-semibold text-blue-400">Legal Terms</h4>
 
             <div className="space-y-4">
               <label>
-                <span className={labelClass}>
-                  Intellectual Property *</span>
+                <span className={labelClass}>Intellectual Property</span>
                 <textarea
-                  required
                   rows={3}
                   value={form.intellectualProperty}
                   onChange={(e) =>
@@ -756,9 +750,8 @@ export default function AdminContracts() {
               </label>
 
               <label>
-                <span className={labelClass}>Termination *</span>
+                <span className={labelClass}>Termination</span>
                 <textarea
-                  required
                   rows={3}
                   value={form.termination}
                   onChange={(e) => updateField("termination", e.target.value)}
@@ -768,9 +761,8 @@ export default function AdminContracts() {
               </label>
 
               <label>
-                <span className={labelClass}>Refund Policy *</span>
+                <span className={labelClass}>Refund Policy</span>
                 <textarea
-                  required
                   rows={3}
                   value={form.refundPolicy}
                   onChange={(e) => updateField("refundPolicy", e.target.value)}
@@ -873,7 +865,9 @@ export default function AdminContracts() {
                         </div>
 
                         <div>
-                          <p className="text-xs text-slate-500">Contract Value</p>
+                          <p className="text-xs text-slate-500">
+                            Contract Value
+                          </p>
                           <p className="mt-1 text-slate-200">
                             {formatAmount(
                               contract.terms?.amount ?? 0,
@@ -914,9 +908,7 @@ export default function AdminContracts() {
                         <button
                           type="button"
                           disabled={busy}
-                          onClick={() =>
-                            handleDownload(contract.id, "final")
-                          }
+                          onClick={() => handleDownload(contract.id, "final")}
                           className="rounded-lg border border-green-800 px-3 py-2 text-xs font-medium text-green-300 hover:bg-green-950 disabled:opacity-50"
                         >
                           Signed PDF
@@ -927,9 +919,7 @@ export default function AdminContracts() {
                         <button
                           type="button"
                           disabled={busy}
-                          onClick={() =>
-                            handleDownload(contract.id, "audit")
-                          }
+                          onClick={() => handleDownload(contract.id, "audit")}
                           className="rounded-lg border border-purple-800 px-3 py-2 text-xs font-medium text-purple-300 hover:bg-purple-950 disabled:opacity-50"
                         >
                           Audit Trail
@@ -947,16 +937,13 @@ export default function AdminContracts() {
                         </button>
                       )}
 
-                      {[
-                        "sent_for_signing",
-                        "client_signed",
-                      ].includes(contract.status) && (
+                      {["sent_for_signing", "client_signed"].includes(
+                        contract.status,
+                      ) && (
                         <button
                           type="button"
                           disabled={busy}
-                          onClick={() =>
-                            handleRefreshStatus(contract.id)
-                          }
+                          onClick={() => handleRefreshStatus(contract.id)}
                           className="rounded-lg border border-amber-800 px-3 py-2 text-xs font-medium text-amber-300 hover:bg-amber-950 disabled:opacity-50"
                         >
                           Refresh Status

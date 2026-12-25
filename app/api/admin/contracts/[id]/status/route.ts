@@ -1,4 +1,3 @@
-
 import { connection, NextResponse } from "next/server";
 import mongoose from "mongoose";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
@@ -47,10 +46,7 @@ function parseDate(value?: string): Date | null {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
-export async function POST(
-  request: Request,
-  context: RouteContext,
-) {
+export async function POST(request: Request, context: RouteContext) {
   await connection();
 
   try {
@@ -97,8 +93,7 @@ export async function POST(
     }
 
     // Retrieve the latest envelope state from Codevibe.
-    const providerResponse: unknown =
-      await getCodevibeEnvelope(envelopeId);
+    const providerResponse: unknown = await getCodevibeEnvelope(envelopeId);
 
     if (!isObject(providerResponse)) {
       throw new Error("Invalid response received from Codevibe.");
@@ -136,8 +131,7 @@ export async function POST(
 
     if (clientSigned && clientRecipient?.actedAt) {
       contract.signing.clientSignedAt =
-        parseDate(clientRecipient.actedAt) ||
-        contract.signing.clientSignedAt;
+        parseDate(clientRecipient.actedAt) || contract.signing.clientSignedAt;
     }
 
     if (providerStatus === "completed") {
@@ -148,76 +142,90 @@ export async function POST(
         );
       }
 
-      // Avoid downloading and storing the same files on every refresh.
-      if (!contract.pdf?.finalSigned?.storageKey) {
+      // Download and store whichever completed files are still missing.
+      const needsSignedPdf = !contract.pdf?.finalSigned?.storageKey;
+      const needsAuditTrail = !contract.pdf?.auditTrail?.storageKey;
+
+      if (needsSignedPdf || needsAuditTrail) {
         const [signedPdf, auditPdf] = await Promise.all([
-          downloadSealedContract(envelopeId, documentId),
-          downloadCodevibeAuditTrail(envelopeId),
+          needsSignedPdf
+            ? downloadSealedContract(envelopeId, documentId)
+            : Promise.resolve(null),
+
+          needsAuditTrail
+            ? downloadCodevibeAuditTrail(envelopeId)
+            : Promise.resolve(null),
         ]);
 
-        const completedAt =
-          parseDate(envelope.completedAt) || new Date();
+        const completedAt = parseDate(envelope.completedAt) || new Date();
 
         const year = completedAt.getFullYear();
         const contractNumber = contract.contractNumber;
 
-        const finalFileName =
-          `Nexora-${contractNumber}-fully-signed.pdf`;
+        const finalStorageKey = `contracts/final-signed/${year}/${contractNumber}.pdf`;
 
-        const auditFileName =
-          `Nexora-${contractNumber}-audit-trail.pdf`;
-
-        const finalStorageKey =
-          `contracts/final-signed/${year}/${contractNumber}.pdf`;
-
-        const auditStorageKey =
-          `contracts/audit/${year}/${contractNumber}.pdf`;
+        const auditStorageKey = `contracts/audit/${year}/${contractNumber}.pdf`;
 
         const storageClient = getStorageClient();
         const storageConfig = getStorageConfig();
 
-        await Promise.all([
-          storageClient.send(
-            new PutObjectCommand({
-              Bucket: storageConfig.bucket,
-              Key: finalStorageKey,
-              Body: signedPdf,
-              ContentType: "application/pdf",
-              Metadata: {
-                contractNumber,
-                documentType: "fully-signed-contract",
-              },
-            }),
-          ),
-          storageClient.send(
-            new PutObjectCommand({
-              Bucket: storageConfig.bucket,
-              Key: auditStorageKey,
-              Body: auditPdf,
-              ContentType: "application/pdf",
-              Metadata: {
-                contractNumber,
-                documentType: "signing-audit-trail",
-              },
-            }),
-          ),
-        ]);
+        const uploads: Promise<unknown>[] = [];
 
-        contract.pdf.finalSigned = {
-          storageKey: finalStorageKey,
-          fileName: finalFileName,
-          contentType: "application/pdf",
-          fileSize: signedPdf.length,
-          uploadedAt: new Date(),
-        };
+        if (signedPdf) {
+          uploads.push(
+            storageClient.send(
+              new PutObjectCommand({
+                Bucket: storageConfig.bucket,
+                Key: finalStorageKey,
+                Body: signedPdf,
+                ContentType: "application/pdf",
+                Metadata: {
+                  contractNumber,
+                  documentType: "fully-signed-contract",
+                },
+              }),
+            ),
+          );
+        }
 
-        contract.pdf.auditTrail = {
-          storageKey: auditStorageKey,
-          fileName: auditFileName,
-          contentType: "application/pdf",
-          fileSize: auditPdf.length,
-          uploadedAt: new Date(),
-        };
+        if (auditPdf) {
+          uploads.push(
+            storageClient.send(
+              new PutObjectCommand({
+                Bucket: storageConfig.bucket,
+                Key: auditStorageKey,
+                Body: auditPdf,
+                ContentType: "application/pdf",
+                Metadata: {
+                  contractNumber,
+                  documentType: "signing-audit-trail",
+                },
+              }),
+            ),
+          );
+        }
+
+        await Promise.all(uploads);
+
+        if (signedPdf) {
+          contract.pdf.finalSigned = {
+            storageKey: finalStorageKey,
+            fileName: `Nexora-${contractNumber}-fully-signed.pdf`,
+            contentType: "application/pdf",
+            fileSize: signedPdf.length,
+            uploadedAt: new Date(),
+          };
+        }
+
+        if (auditPdf) {
+          contract.pdf.auditTrail = {
+            storageKey: auditStorageKey,
+            fileName: `Nexora-${contractNumber}-audit-trail.pdf`,
+            contentType: "application/pdf",
+            fileSize: auditPdf.length,
+            uploadedAt: new Date(),
+          };
+        }
       }
 
       contract.status = "fully_signed";
@@ -231,10 +239,7 @@ export async function POST(
       contract.status = "cancelled";
     } else if (clientSigned && !adminSigned) {
       contract.status = "client_signed";
-    } else if (
-      providerStatus === "sent" ||
-      providerStatus === "in_progress"
-    ) {
+    } else if (providerStatus === "sent" || providerStatus === "in_progress") {
       contract.status = "sent_for_signing";
     }
 
@@ -252,12 +257,8 @@ export async function POST(
           clientSigned,
           adminSigned,
           completedAt: contract.signing.completedAt,
-          hasFinalSignedPdf: Boolean(
-            contract.pdf?.finalSigned?.storageKey,
-          ),
-          hasAuditTrail: Boolean(
-            contract.pdf?.auditTrail?.storageKey,
-          ),
+          hasFinalSignedPdf: Boolean(contract.pdf?.finalSigned?.storageKey),
+          hasAuditTrail: Boolean(contract.pdf?.auditTrail?.storageKey),
         },
       },
       {
