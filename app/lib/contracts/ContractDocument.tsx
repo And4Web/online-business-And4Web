@@ -1,11 +1,4 @@
-
-import {
-  Document,
-  Page,
-  Text,
-  View,
-  StyleSheet,
-} from "@react-pdf/renderer";
+import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
 
 export type ContractDocumentData = {
   contractNumber: string;
@@ -210,7 +203,7 @@ function BulletList({ items }: { items: string[] }) {
 function Footer({ contractNumber }: { contractNumber: string }) {
   return (
     <View style={styles.footer} fixed>
-      <Text>Nexora · and4web.co.in</Text>
+      <Text>And4Web · and4web.co.in</Text>
       <Text>Contract {contractNumber}</Text>
       <Text
         render={({ pageNumber, totalPages }) =>
@@ -246,15 +239,13 @@ export default function ContractDocument({
             <Text style={styles.label}>Project: </Text>
             {data.project.title}
           </Text>
-          <Text style={styles.paragraph}>
-            {data.project.description}
-          </Text>
+          <Text style={styles.paragraph}>{data.project.description}</Text>
           <Text style={styles.paragraph}>
             The service provider will carry out the work described in this
-            agreement and provide the deliverables listed below. Any work
-            not reasonably included in the agreed description or deliverables
-            will be treated as additional work and handled under the change
-            request terms of this agreement.
+            agreement and provide the deliverables listed below. Any work not
+            reasonably included in the agreed description or deliverables will
+            be treated as additional work and handled under the change request
+            terms of this agreement.
           </Text>
         </>
       ),
@@ -276,8 +267,8 @@ export default function ContractDocument({
       content: (
         <>
           <Text style={styles.paragraph}>
-            The following items are outside the agreed project scope unless
-            both parties approve them separately in writing:
+            The following items are outside the agreed project scope unless both
+            parties approve them separately in writing:
           </Text>
           <BulletList items={data.project.exclusions} />
         </>
@@ -291,20 +282,17 @@ export default function ContractDocument({
             <Text style={styles.label}>Agreed project amount: </Text>
             {money}
           </Text>
+          <Text style={styles.paragraph}>{data.terms.paymentTerms}</Text>
           <Text style={styles.paragraph}>
-            {data.terms.paymentTerms}
-          </Text>
-          <Text style={styles.paragraph}>
-            The customer agrees to make payments according to the agreed
-            payment schedule and provide any required payment confirmation.
-            Work, delivery, access to project files, or handover may be
-            paused where a payment due under the agreed schedule remains
-            outstanding.
+            The customer agrees to make payments according to the agreed payment
+            schedule and provide any required payment confirmation. Work,
+            delivery, access to project files, or handover may be paused where a
+            payment due under the agreed schedule remains outstanding.
           </Text>
           <Text style={styles.paragraph}>
             Any additional work, expenses, or services that may increase the
-            agreed project amount must be approved by the customer before
-            the service provider proceeds with them.
+            agreed project amount must be approved by the customer before the
+            service provider proceeds with them.
           </Text>
         </>
       ),
@@ -315,15 +303,15 @@ export default function ContractDocument({
         <>
           <Text style={styles.paragraph}>{data.terms.timeline}</Text>
           <Text style={styles.paragraph}>
-            The customer agrees to provide the information, content,
-            materials, approvals, access credentials, and feedback reasonably
-            required to complete the project.
+            The customer agrees to provide the information, content, materials,
+            approvals, access credentials, and feedback reasonably required to
+            complete the project.
           </Text>
           <Text style={styles.paragraph}>
             If the customer delays providing required information, approvals,
-            feedback, or payments, the project timeline may be extended by
-            a reasonable period. The service provider will communicate
-            significant delays where reasonably possible.
+            feedback, or payments, the project timeline may be extended by a
+            reasonable period. The service provider will communicate significant
+            delays where reasonably possible.
           </Text>
           <Text style={styles.paragraph}>
             The customer is responsible for ensuring that materials and
@@ -338,7 +326,7 @@ export default function ContractDocument({
       content: (
         <Text style={styles.paragraph}>
           {data.terms.revisions ||
-            "Reasonable revisions must remain within the original agreed project scope. Changes that introduce new features, substantially alter approved requirements, or require additional development time may be treated as additional work. The service provider will explain any additional cost or timeline impact and obtain the customer's approval before proceeding."}
+            "The customer may request up to five revision rounds within six months after project delivery. A revision round means one consolidated list of reasonable changes to the agreed design, content, or existing functionality. Requests must remain within the original project scope. New features, substantial changes to approved requirements, additional integrations, or work requiring significant additional development time are not included as revisions. Such requests will be treated as additional work. The service provider will explain any additional charges and timeline impact and obtain the customer's approval before proceeding."}
         </Text>
       ),
     },
@@ -348,13 +336,20 @@ export default function ContractDocument({
         <>
           <Text style={styles.paragraph}>
             {data.terms.intellectualProperty ||
-              "Once the customer has paid all amounts due under this agreement, the customer will receive the ownership or usage rights expressly agreed for the final project deliverables. The service provider retains ownership of pre-existing tools, libraries, reusable components, development methods, general-purpose code, and know-how used to create the project. Any third-party software, libraries, fonts, images, or other materials remain subject to their respective licences and terms."}
+              "Upon receipt of full payment of all amounts due under this agreement, the service provider assigns to the customer the rights and ownership in the original project-specific deliverables created specifically for the customer, including the final custom source code, to the extent those rights can legally be transferred. Before full payment, ownership of those deliverables remains with the service provider."}
           </Text>
           <Text style={styles.paragraph}>
-            Unless expressly included in the deliverables, this agreement
-            does not transfer ownership of third-party software, open-source
-            packages, or services that are governed by separate licence
-            terms.
+            This transfer does not include the service provider&apos;s
+            pre-existing software, reusable components, libraries, frameworks,
+            development tools, templates, methods, general-purpose code, or
+            technical know-how. These remain the property of their respective
+            owners.
+          </Text>
+          <Text style={styles.paragraph}>
+            Third-party and open-source software, fonts, images, APIs, and other
+            external materials remain subject to their respective licences and
+            terms. The customer is responsible for complying with those terms
+            where applicable.
           </Text>
         </>
       ),
@@ -364,7 +359,7 @@ export default function ContractDocument({
       content: (
         <Text style={styles.paragraph}>
           {data.terms.support ||
-            "The agreed project price covers only the work and support expressly described in this agreement. Ongoing maintenance, hosting, monitoring, updates, troubleshooting, and future feature development are not included unless separately agreed in writing."}
+            "The service provider will provide six months of complimentary support beginning from the date of project completion and delivery. This support covers investigation and correction of reproducible defects that cause the delivered project to materially fail to meet the agreed project description or specifications. It does not include new features, design changes, additional integrations, content updates, hosting or domain charges, third-party service failures, changes made by the customer or other developers, or issues caused by misuse or unauthorised modifications. Any work outside this support scope may be separately quoted and undertaken with the customer's approval. Ongoing maintenance after the complimentary support period is not included unless separately agreed in writing."}
         </Text>
       ),
     },
@@ -373,14 +368,14 @@ export default function ContractDocument({
       content: (
         <Text style={styles.paragraph}>
           Each party agrees to take reasonable care of confidential business,
-          technical, financial, and personal information received from the
-          other party in connection with the project. Such information
-          should only be used for purposes related to this agreement and
-          should not be disclosed to others except where required to perform
-          the agreed work, authorised by the other party, or required by law.
-          This obligation does not apply to information that is already
-          publicly available through no fault of the receiving party or
-          lawfully obtained from another source.
+          technical, financial, and personal information received from the other
+          party in connection with the project. Such information should only be
+          used for purposes related to this agreement and should not be
+          disclosed to others except where required to perform the agreed work,
+          authorised by the other party, or required by law. This obligation
+          does not apply to information that is already publicly available
+          through no fault of the receiving party or lawfully obtained from
+          another source.
         </Text>
       ),
     },
@@ -396,14 +391,14 @@ export default function ContractDocument({
           </Text>
           <Text style={styles.paragraph}>
             Unless expressly included in the project scope, third-party
-            subscriptions, hosting charges, domain registration, API usage
-            fees, and other external service charges are the customer&apos;s
+            subscriptions, hosting charges, domain registration, API usage fees,
+            and other external service charges are the customer&apos;s
             responsibility.
           </Text>
           <Text style={styles.paragraph}>
-            The service provider is not responsible for interruptions,
-            policy changes, pricing changes, or failures caused by third-party
-            services outside the service provider&apos;s reasonable control.
+            The service provider is not responsible for interruptions, policy
+            changes, pricing changes, or failures caused by third-party services
+            outside the service provider&apos;s reasonable control.
           </Text>
         </>
       ),
@@ -416,9 +411,9 @@ export default function ContractDocument({
           delivered work against the agreed project description and
           deliverables. The customer should report any material issues or
           missing agreed features with sufficient detail so they can be
-          reviewed. The service provider will address verified issues that
-          fall within the agreed scope. Requests for new features or changes
-          to approved requirements will be handled as additional work.
+          reviewed. The service provider will address verified issues that fall
+          within the agreed scope. Requests for new features or changes to
+          approved requirements will be handled as additional work.
         </Text>
       ),
     },
@@ -427,15 +422,22 @@ export default function ContractDocument({
       content: (
         <>
           <Text style={styles.paragraph}>
-            {data.terms.termination}
+            {data.terms.termination ||
+              "Either party may terminate this agreement if the other party commits a material breach and fails to remedy that breach within fourteen days after receiving written notice describing the breach. The customer may also request cancellation by giving written notice to the service provider. In such a case, the customer remains responsible for payment for work completed up to the effective cancellation date and any previously approved, non-cancellable expenses."}
           </Text>
           <Text style={styles.paragraph}>
             On termination, the customer remains responsible for amounts
-            properly due for work completed, approved expenses, and any
-            other payment obligations arising under this agreement up to
-            the effective termination date. Any agreed handover of completed
-            work will be subject to the applicable payment and intellectual
-            property terms.
+            properly due for work completed, approved expenses, and other
+            payment obligations arising under this agreement up to the effective
+            termination date. The service provider will provide any agreed
+            handover of completed and paid-for work, subject to the applicable
+            payment and intellectual property terms.
+          </Text>
+          <Text style={styles.paragraph}>
+            Termination does not affect rights or obligations that have already
+            accrued or any provision that is intended to continue after
+            termination. Nothing in this section removes any termination right
+            that cannot legally be excluded.
           </Text>
         </>
       ),
@@ -444,7 +446,8 @@ export default function ContractDocument({
       title: "REFUNDS",
       content: (
         <Text style={styles.paragraph}>
-          {data.terms.refundPolicy}
+          {data.terms.refundPolicy ||
+            "Payments for work already completed are generally non-refundable, except where a refund is required by applicable law or expressly agreed in writing. If the customer reports a material defect showing that the delivered project does not substantially meet the agreed specifications, the service provider will be given a reasonable opportunity to investigate and correct the issue. If the issue cannot be reasonably corrected, the parties will discuss an appropriate proportionate refund for the affected or undelivered portion of the work, subject to applicable law. Any project-specific refund conditions or separately identified refund policy agreed by the parties will also apply."}
         </Text>
       ),
     },
@@ -452,15 +455,15 @@ export default function ContractDocument({
       title: "LIMITATION OF LIABILITY",
       content: (
         <Text style={styles.paragraph}>
-          Each party will be responsible for losses directly caused by its
-          own breach of this agreement, negligence, or misconduct, to the
-          extent provided by applicable law. The service provider will not
-          be responsible for indirect or consequential losses, loss of
-          anticipated profits, or issues caused by unauthorised changes,
-          misuse, customer-supplied materials, or third-party services
-          outside the service provider&apos;s reasonable control. Nothing in
-          this agreement excludes or limits liability that cannot legally
-          be excluded or limited under applicable law.
+          Each party will be responsible for losses directly caused by its own
+          breach of this agreement, negligence, or misconduct, to the extent
+          provided by applicable law. The service provider will not be
+          responsible for indirect or consequential losses, loss of anticipated
+          profits, or issues caused by unauthorised changes, misuse,
+          customer-supplied materials, or third-party services outside the
+          service provider&apos;s reasonable control. Nothing in this agreement
+          excludes or limits liability that cannot legally be excluded or
+          limited under applicable law.
         </Text>
       ),
     },
@@ -469,11 +472,10 @@ export default function ContractDocument({
       content: (
         <Text style={styles.paragraph}>
           This agreement will be governed by the laws of India. If a
-          disagreement arises, both parties will first make a reasonable
-          effort to resolve it through good-faith communication. If the
-          matter cannot be resolved amicably, the courts at Prayagraj,
-          Uttar Pradesh, India will have jurisdiction, subject to applicable
-          law.
+          disagreement arises, both parties will first make a reasonable effort
+          to resolve it through good-faith communication. If the matter cannot
+          be resolved amicably, the courts at Prayagraj, Uttar Pradesh, India
+          will have jurisdiction, subject to applicable law.
         </Text>
       ),
     },
@@ -482,9 +484,7 @@ export default function ContractDocument({
           {
             title: "ADDITIONAL AGREED TERMS",
             content: (
-              <Text style={styles.paragraph}>
-                {data.terms.additionalTerms}
-              </Text>
+              <Text style={styles.paragraph}>{data.terms.additionalTerms}</Text>
             ),
           },
         ]
@@ -500,18 +500,17 @@ export default function ContractDocument({
             signature is intended to indicate their acceptance of its terms.
           </Text>
           <Text style={styles.paragraph}>
-            This agreement becomes effective when both parties have
-            completed the signing process. The electronically signed
-            agreement and its associated signing records may be retained
-            as evidence of the parties&apos; acceptance, subject to applicable
-            law.
+            This agreement becomes effective when both parties have completed
+            the signing process. The electronically signed agreement and its
+            associated signing records may be retained as evidence of the
+            parties&apos; acceptance, subject to applicable law.
           </Text>
           <Text style={styles.paragraph}>
-            This agreement relates to the custom software development
-            services and project described in it. Purchases of ready-made
-            software products from Nexora are governed by the applicable
-            product terms or licence conditions presented for those
-            purchases, unless a separate written agreement states otherwise.
+            This agreement relates to the custom software development services
+            and project described in it. Purchases of ready-made software
+            products from And4Web are governed by the applicable product terms
+            or licence conditions presented for those purchases, unless a
+            separate written agreement states otherwise.
           </Text>
         </>
       ),
@@ -521,13 +520,13 @@ export default function ContractDocument({
   return (
     <Document
       title={`Project Services Agreement - ${data.contractNumber}`}
-      author="Nexora - and4web.co.in"
+      author="Divine Flame IT Solutions (And4Web)"
       subject={data.project.title}
-      creator="Nexora"
+      creator="Divine Flame IT Solutions"
     >
       <Page size="A4" style={styles.page} wrap>
         <View style={styles.header}>
-          <Text style={styles.brand}>NEXORA</Text>
+          <Text style={styles.brand}>And4Web</Text>
           <Text style={styles.subtitle}>
             Software Development & Digital Solutions
           </Text>
@@ -536,11 +535,12 @@ export default function ContractDocument({
         <Text style={styles.title}>PROJECT SERVICES AGREEMENT</Text>
 
         <Text style={styles.intro}>
-          This Project Services Agreement (&quot;Agreement&quot;) records the terms
-          agreed between the customer and the independent service provider
-          for the software development project described in this document.
-          By signing this Agreement, both parties agree to follow the terms
-          set out below.
+          This Project Services Agreement (&quot;Agreement&quot;) is entered
+          into between the customer and Divine Flame IT Solutions, a sole
+          proprietorship represented by its proprietor, Anand Shukla, operating
+          under the brand name And4Web (&quot;Service Provider&quot;), for the
+          software development project described in this document. By signing
+          this Agreement, both parties agree to follow the terms set out below.
         </Text>
 
         <View style={styles.infoBox}>
@@ -556,13 +556,23 @@ export default function ContractDocument({
 
           <Text style={styles.infoLine}>
             <Text style={styles.label}>Service provider: </Text>
-            Anand Shukla, operating as Nexora / and4web.co.in
+            Divine Flame IT Solutions (Sole Proprietorship)
+          </Text>
+
+          <Text style={styles.infoLine}>
+            <Text style={styles.label}>Proprietor: </Text>
+            Anand Shukla
+          </Text>
+
+          <Text style={styles.infoLine}>
+            <Text style={styles.label}>Brand name: </Text>
+            And4Web / and4web.co.in
           </Text>
 
           <Text style={styles.infoLine}>
             <Text style={styles.label}>Business address: </Text>
-            Building 39B/4, Ganga Road, near Sita Nursery Shivkuti,
-            Shiv Kuti, Prayagraj, Uttar Pradesh 211004, India.
+            Building 39B/4, Ganga Road, near Sita Nursery Shivkuti, Shiv Kuti,
+            Prayagraj, Uttar Pradesh 211004, India.
           </Text>
 
           <Text style={styles.infoLine}>
@@ -597,7 +607,7 @@ export default function ContractDocument({
 
       <Page size="A4" style={styles.signaturePage}>
         <View style={styles.header}>
-          <Text style={styles.brand}>NEXORA</Text>
+          <Text style={styles.brand}>And4Web</Text>
           <Text style={styles.subtitle}>
             Software Development & Digital Solutions
           </Text>
@@ -608,46 +618,40 @@ export default function ContractDocument({
         <Text style={styles.signatureIntro}>
           By signing below, both parties confirm that they have read,
           understood, and agreed to the terms of this Project Services
-          Agreement. Each party confirms that they are authorised to
-          enter into this agreement.
+          Agreement. Each party confirms that they are authorised to enter into
+          this agreement.
         </Text>
 
         <View style={[styles.signatureBlock, styles.clientBlock]}>
           <Text style={styles.signatureLabel}>CUSTOMER</Text>
           <View style={styles.signatureLine} />
 
-          <Text style={styles.signatureName}>
-            Name: {data.customer.name}
-          </Text>
+          <Text style={styles.signatureName}>Name: {data.customer.name}</Text>
 
-          <Text style={styles.signatureName}>
-            Email: {data.customer.email}
-          </Text>
+          <Text style={styles.signatureName}>Email: {data.customer.email}</Text>
 
-          <Text style={styles.signatureName}>
-            Date: __________________
-          </Text>
+          <Text style={styles.signatureName}>Date: __________________</Text>
         </View>
 
         <View style={[styles.signatureBlock, styles.providerBlock]}>
           <Text style={styles.signatureLabel}>SERVICE PROVIDER</Text>
           <View style={styles.signatureLine} />
 
+          <Text style={styles.signatureName}>Proprietor: Anand Shukla</Text>
+
           <Text style={styles.signatureName}>
-            Name: Anand Shukla
+            Business: Divine Flame IT Solutions
           </Text>
 
           <Text style={styles.signatureName}>
-            Business: Nexora / and4web.co.in
+            Brand: And4Web / and4web.co.in
           </Text>
 
-          <Text style={styles.signatureName}>
-            Date: __________________
-          </Text>
+          <Text style={styles.signatureName}>Date: __________________</Text>
         </View>
 
         <View style={styles.footer}>
-          <Text>Nexora · and4web.co.in</Text>
+          <Text>And4Web · and4web.co.in</Text>
           <Text>Contract {data.contractNumber}</Text>
           <Text>Signature page</Text>
         </View>
